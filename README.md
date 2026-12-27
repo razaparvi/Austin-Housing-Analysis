@@ -1,18 +1,32 @@
-# Austin-Housing-Analysis
-Austin Housing Price Predictor
-An End-to-End Machine Learning Project
+# Austin Housing Price Analysis
 
- Executive Summary
-This project analyzes 15,000+ housing listings in Austin, TX, to predict property values using a Random Forest Regressor. By incorporating geospatial data (Latitude/Longitude) and school ratings, the model achieved an R² score of 0.71.
+This project predicts home prices in Austin, Texas, using property details, location and school ratings.
 
- The Tech Stack
-Python: Pandas, NumPy, Scikit-Learn.
+The dataset has 15,171 listings. After keeping only single-family homes, the model uses **14,241**.
 
-Visualization: Matplotlib, Seaborn, Folium (Interactive Heatmaps).
+## Results
 
-Modeling: Random Forest Regression with Log-Transformation.
+| Model | R² | Average error (MAE) |
+| --- | ---: | ---: |
+| Baseline Random Forest | 0.61 | $130,538 |
+| Improved Random Forest | **0.71** | **$99,844** |
 
-💡 Key Insights
-Location is King: Adding GPS coordinates improved model accuracy by 10% compared to basic features alone.
+The improved model adds location, bedrooms and bathrooms, uses more trees, and predicts the log of the price to reduce the effect of very expensive homes.
 
-Price Drivers: Square footage and school quality were the top two predictors of value.
+## Key insights
+
+- **Size matters most:** living area is the strongest predictor of price.
+- **Location comes next:** latitude and longitude rank second and third.
+- **Other useful features:** number of bathrooms, school rating and house age.
+
+## Tools
+
+- **Analysis:** Python, Pandas, NumPy
+- **Modeling:** Scikit-learn (Random Forest)
+- **Visualization:** Matplotlib, Seaborn, Folium (interactive heatmap)
+
+## How to run it
+
+1. Open `Austin_Housing_Analysis.ipynb` in Google Colab.
+2. Upload `austinHousingData.csv` to the Colab files panel.
+3. Run the cells in order.
